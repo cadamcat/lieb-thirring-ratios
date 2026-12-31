@@ -1,0 +1,476 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\tr}{\operatorname{tr}}
+\renewcommand{\Re}{\operatorname{Re}}\newcommand{\HS}{\mathrm{HS}}\newcommand{\sph}{\mathbb S^{d-1}}\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\theenumi}{\roman{enumi}}\renewcommand{\labelenumi}{(\theenumi)}
+% ---- certified numbers (written by the verifiers)
+\input{numbers.tex}
+\title{Bounds for the Lieb--Thirring ratios $R_{1,d}$, $d\ge2$,\\ from projected nonlinear Fourier fields}
+\author{Yao Xu\\\small ORCID: \href{https://orcid.org/0009-0002-9474-642X}{0009-0002-9474-642X}}
+\date{}
+\begin{document}\maketitle\emergencystretch=3em
+\begin{abstract}
+Let $R_{1,d}$ be the ratio of the sharp Lieb--Thirring constant for the sum of the negative eigenvalues of $-\Delta-V$ on $\R^d$ to its semiclassical value. We prove $R_{1,2}\le\Rtwo$ and $R_{1,d}\le\RXup$ for all $d\ge3$, also for operator-valued potentials and in any magnetic field. For scalar potentials the method of Uyar, Zhang and Abdulsater and a new trace inequality give $R_{1,3}\le\Rfinal$, and the bound $\Rmag$ in any magnetic field. The best published bound valid in all dimensions is $1.44655$. Unrefereed preprints give $1.137973$ for operator-valued potentials without magnetic field in $d=2$ (and, by lifting, in every $d\ge2$), $1.123871$ for scalar potentials in $d=3$, and $1.135121$ for scalar potentials in every $d\ge3$, with sharper values for $4\le d\le20$; a further preprint proves $R_{1,d}=1$ for $d\ge d_0$, with $d_0$ computable but not evaluated. The new ingredient is an exchange inequality. It comes from one test field, an odd polynomial of the Fourier transform of the orbital density matrix, projected onto the functions that are linear in the direction of the derivative. Its cost is an integral over triangles in momentum space, bounded by a semidefinite certificate that couples triangles of all shapes through kernels of positive type on $\mathbb S^{d-1}\times\R$. Two rigorous programs without common code check the certificates.
+\end{abstract}
+
+\section{Results}
+Let $d\ge1$ and, in this section, $p=1+\frac d2$. Let $R_{1,d}$ be the best constant in
+\begin{equation}\label{LT}
+ \sum_{E_j<0}\abs{E_j}\le R_{1,d}\,L^{\rm cl}_{1,d}\int V^{p},\qquad L^{\rm cl}_{1,d}=\frac{(4\pi)^{-d/2}}{\Gamma(2+d/2)},
+\end{equation}
+where $0\le V\in L^p(\R^d)$ and $E_j$ are the negative eigenvalues of $-\Delta-V$, counted with multiplicity. A potential without a fixed sign is covered by its attractive part, because a repulsive part can only raise the eigenvalues.
+
+We also consider operator-valued potentials and magnetic fields. Let $\mathcal H$ be a separable Hilbert space and $A\in L^2_{\rm loc}(\R^d;\R^d)$. Let $H^1_A(\R^d;\mathcal H)$ be the closure of $C_c^\infty(\R^d;\mathcal H)$ in the norm $(\norm u^2+\norm{(\nabla-iA)u}^2)^{1/2}$. Let $V$ be a weakly measurable function on $\R^d$ whose values are nonnegative compact operators on $\mathcal H$, with $\int\tr V^p<\infty$. Put $v=(\tr V^p)^{1/p}\in L^p$. Since $A$ is scalar and real, $\abs{\nabla\abs u}\le\abs{(\nabla-iA)u}$. Since $p>\frac d2$, for every $\eps>0$ there is a $C_\eps$ with
+\[
+ \int\ip{u}{Vu}_{\mathcal H}\le\int v\abs u^2\le\eps\norm{(\nabla-iA)u}^2+C_\eps\norm u^2 .
+\]
+So $\norm{(\nabla-iA)u}^2-\int\ip u{Vu}$ is a closed form on $H^1_A$ that is bounded below. It defines the operator $-(\nabla-iA)^2-V$. Let $R^{\rm op}_{1,d}$ be the best constant in
+\begin{equation}\label{LTop}
+ \Tr\bigl(-(\nabla-iA)^2-V\bigr)_-\le R^{\rm op}_{1,d}\,L^{\rm cl}_{1,d}\int\tr V^p
+\end{equation}
+for all such $\mathcal H$, $A$ and $V$, where $\Tr(\cdot)_-$ is the sum of the absolute values of the negative eigenvalues. Let $R^{\rm mag}_{1,d}$ be the best constant for $\mathcal H=\C$ and all $A$. Then $R_{1,d}\le R^{\rm mag}_{1,d}\le R^{\rm op}_{1,d}$.
+
+Lieb and Thirring conjectured $R_{1,d}=1$ for $d\ge3$ \cite[Conjecture 4]{Fr}. Frank, Hundertmark, Jex and Nam proved $R_{1,d}\le1.456$ for all $d\ge1$ \cite[Theorem 1]{FHJN}, and Corso and Ried \cite{CR} improved this to $1.44655$ (quoted from \cite[Section 1]{RS}). Read and Schulz proved $R_{1,1}=2/\sqrt3$ \cite[Theorem 1]{RS}, with the same constant for operator-valued potentials on the line \cite[Proposition 4 and (2.1)]{RS}. The lifting argument of Laptev and Weidl \cite[Section 3]{LW} then gives $R_{1,d}\le2/\sqrt3<1.1548$ for all $d$ \cite[Theorem 2]{RS}.
+
+The cited preprints give the following results. For scalar potentials without magnetic field, $R_{1,3}$ is at most $1.12998$ by Uyar \cite[(1)]{Uyar}, $1.123895$ by Zhang \cite[Theorem 1]{Zhang} and $1.123871$ by Abdulsater \cite[Theorem 1.2]{Abd}. Abdulsater also proved $1.137973$ for operator-valued potentials without magnetic field in $d=2$, and by lifting in all $d\ge2$ \cite[Theorem 1.1(a)]{Abd}. For scalar potentials without magnetic field he has $R_{1,d}\le1.135121$ for all $d\ge3$ and the values in Table \ref{tab} \cite[Theorem 1.3]{Abd}. Peteranderl proved that there are computable numbers $\eps>0$ and $d_0\ge3$ such that the Lieb--Thirring constants for the powers $\abs{E_j}^\gamma$, $\gamma\ge1$, in dimensions $d\ge3$ are semiclassical if $\gamma\ge\frac32-\eps$ or $d\ge d_0$, for scalar and for operator-valued potentials without magnetic field \cite[Theorem 1]{Pet}. In particular $R_{1,d}=1$ for $d\ge d_0$. The number $d_0$ is not computed there. A remark mentions $10^{10^{15}}$ as a preliminary numerical estimate. For $d=2$, Conjecture 4 of \cite{Fr} predicts that $R_{1,2}$ equals the ratio of the one-bound-state constant to the semiclassical constant \cite[Section 1.2]{Fr}. Frank and Ivanisvili proved for scalar potentials in $d=2$ that the constant for one bound state is sharp for the powers $\abs{E_j}^\gamma$ with $0<\gamma\le\gamma_0$, where $\gamma_0>0$ is not computed \cite[Theorem 1.1]{FI}.
+
+\begin{theorem}\label{main}
+{\rm(a)} $R_{1,2}^{\rm op}\le\Rtwo$ and $R_{1,d}^{\rm op}\le\RXup$ for every $d\ge3$. {\rm(b)} $R_{1,3}\le\Rfinal$, and $R_{1,d}$ is at most the value in Table \ref{tab} for $4\le d\le20$. {\rm(c)} $R^{\rm mag}_{1,3}\le\Rmag$ and $R^{\rm mag}_{1,4}\le\Rmagfour$.
+\end{theorem}
+The proof uses the two computer-checked certificates of Section \ref{sec:cert}. Part (a) uses in addition the sharp inequality of Laptev and Weidl for moments of order $\gamma\ge\frac32$, with $\gamma=2$. It holds for operator-valued potentials and real magnetic potentials in $L^2_{\rm loc}$ \cite[Theorem 3.2]{LW}. Parts (b) and (c) are proved in Section \ref{final}, following \cite{Uyar,Zhang,Abd}, and use a short interval computation.
+\begin{table}[h]\centering\small
+\begin{tabular}{r|ccccccccc}\toprule
+$d$&4&5&6&7&8&9&10&15&20\\\midrule
+new&\Tnew\\
+\cite{Abd}&1.12601&1.12709&1.12798&1.12872&1.12935&1.12990&1.13038&1.13197&1.13283\\\bottomrule
+\end{tabular}
+\caption{Upper bounds for $R_{1,d}$. The second row is \cite[Theorem 1.3(b)]{Abd}. The values for the other $d\le20$ are in the output of \texttt{cert/verify\_partb.py}.}\label{tab}
+\end{table}
+
+In terms of the kinetic energy, part (b) says for $d=3$ that $\sum_i\int\abs{\nabla u_i}^2\ge\Kratio\,\frac35(6\pi^2)^{2/3}\int\rho^{5/3}$ for orthonormal $u_i\in H^1(\R^3)$ with density $\rho$. By the monotonicity argument of Aizenman and Lieb \cite{AL} the bounds of Theorem \ref{main} hold for the moments $\sum\abs{E_j}^\gamma$ with $1<\gamma<\frac32$ as well. For $\gamma\ge\frac32$ the ratio is $1$ \cite[Theorems 3.1 and 3.2]{LW}. On the line the sharp constants for $\gamma=1$ \cite[Proposition 4]{RS} and for $\frac12<\gamma<\frac32$ and finite matrices of any size \cite[Theorem 1.1]{OAI} are known. For $\gamma\ge1$ finite matrices suffice for the operator-valued inequality \cite[Section 2]{Pet}, so lifting \cite[Section 3]{LW} gives the ratio $2\bigl(\frac{2\gamma-1}{2\gamma+1}\bigr)^{\gamma-1/2}$ for $1\le\gamma<\frac32$ in all dimensions. Our bounds are smaller than this for $\gamma\le1.11$ if $d=3$, for $\gamma\le1.09$ if $d\ge4$, and for $\gamma\le1.08$ if $d=2$.
+
+Let $d\ge2$, let $A\in L^2_{\rm loc}(\R^d;\R^d)$ and let $u_1,\dots,u_n\in C_c^\infty(\R^d;\mathcal H)$ be orthonormal in $L^2$ with $\dim\mathcal H<\infty$. Put $Q(x)_{ij}=\ip{u_i(x)}{u_j(x)}_{\mathcal H}$ and $T=\sum_i\int\abs{(\nabla-iA)u_i}^2$. Then $Q=UU^*$, where $U(x):\mathcal H\to\C^n$ has the rows $\ip{u_i(x)}{\cdot}$. For scalar functions this is $U=(\bar u_i)_i$. Let
+\[
+ F(k)=\int e^{-ik\cdot x}Q(x)\dd x\in\C^{n\times n},\qquad d\mu(k)=\frac{dk}{\abs{\sph}\abs k^{d-2}},\qquad D=\int\norm{F(k)}_{\HS}^2\dd\mu(k).
+\]
+\begin{theorem}\label{exch} For every such family and every $A$ we have $\frac1dT\ge\kappa_dD=D/(2R_X^{(d)})$, where $\kappa_d=\kap$, $R_X^{(d)}=\RX$ for all $d\ge3$, and $\kappa_2=\kaptwo$, $R^{(2)}_X=\RXtwo$.\end{theorem}
+
+It suffices to prove this for $d=2$ and $d=3$: for $d>3$ apply the proof for $d=3$ to the derivatives and the momenta in a three-dimensional subspace $E\subset\R^d$ and average over $E$. The proof only uses that $V_a$ below is an isometry for $a\in E$.
+
+For $d\ge3$ the integral kernel $\gamma(x,y)=\sum_i\ip{u_i(y)}{\cdot}u_i(x)$ of the projection onto the span of the $u_i$ satisfies $D=(d-2)\iint\norm{\gamma(x,y)}_{\HS}^2\abs{x-y}^{-2}\dd x\dd y$. This gives an inequality for density matrices. Let $\mathcal H$ be separable, and let $\gamma$ be a trace class operator on $L^2(\R^d;\mathcal H)$ with $0\le\gamma\le1$ and spectral decomposition $\gamma=\sum_i\lambda_i\ip{\varphi_i}\cdot\varphi_i$, $\lambda_i>0$. Suppose that $\varphi_i\in H^1_A(\R^d;\mathcal H)$ and that
+\[
+ \Tr\bigl(-(\nabla-iA)^2\bigr)\gamma:=\sum_i\lambda_i\norm{(\nabla-iA)\varphi_i}^2<\infty .
+\]
+\begin{corollary}\label{hardycor} For $d=3$ and all such $\mathcal H$, $A$ and $\gamma$
+\begin{equation}\label{hardy}
+ \iint\frac{\norm{\gamma(x,y)}^2_{\HS}}{\abs{x-y}^2}\dd x\dd y\ \le\ \Hardy\,\Tr\bigl(-(\nabla-iA)^2\bigr)\gamma .
+\end{equation}\end{corollary}
+\begin{proof} We have $\frac23R^{(3)}_X<\Hardy$, so Theorem \ref{exch} is \eqref{hardy} for projections onto the span of finitely many functions in $C_c^\infty(\R^3;\mathcal H')$ with $\dim\mathcal H'<\infty$. Let $\varphi_1,\dots,\varphi_n\in H^1_A(\R^3;\mathcal H)$ be orthonormal. By Lemma \ref{red}(i) below there are orthonormal families $\varphi^{(k)}_i$ of that kind with $\varphi_i^{(k)}\to\varphi_i$ in $H^1_A$. Their kernels converge in $L^2$, hence almost everywhere for a subsequence, and Fatou's lemma gives \eqref{hardy} for the projection onto the span of $\varphi_1,\dots,\varphi_n$. For numbers $0\le\lambda_i\le1$ the operator $\gamma_n=\sum_{i\le n}\lambda_i\ip{\varphi_i}\cdot\varphi_i$ is a convex combination of the projections onto the spans of the subsets of $\{\varphi_1,\dots,\varphi_n\}$, with the weights $\prod_{i\in S}\lambda_i\prod_{i\notin S}(1-\lambda_i)$. The left side of \eqref{hardy} is convex in $\gamma$ and the right side is linear, so \eqref{hardy} holds for $\gamma_n$. Finally $\gamma_n\to\gamma$ in Hilbert--Schmidt norm, and Fatou's lemma applies again.
+\end{proof}
+The uniform Fermi gas has the constant $\frac23$ here, and Hardy's inequality gives $4$.
+
+If $\dim\mathcal H<\infty$, then Theorem \ref{exch} and its proof remain valid when $A_1,\dots,A_d$ are bounded measurable functions on $\R^d$ with values in the self-adjoint operators on $\mathcal H$ and $(\nabla-iA)u$ is defined pointwise for $u\in C_c^\infty(\R^d;\mathcal H)$. We do not use this below.
+
+The next lemma reduces \eqref{LTop} to smooth families and finite matrices.
+\begin{lemma}\label{red} Fix $d\ge2$ and $A\in L^2_{\rm loc}(\R^d;\R^d)$.
+\begin{enumerate}\itemsep0pt
+\item Let $\varphi_1,\dots,\varphi_n\in H^1_A(\R^d;\mathcal H)$ be orthonormal in $L^2$. There are orthonormal families $\varphi_1^{(k)},\dots,\varphi_n^{(k)}\in C_c^\infty(\R^d;\mathcal H_k)$ with finite-dimensional $\mathcal H_k\subset\mathcal H$ and $\varphi_i^{(k)}\to\varphi_i$ in $H^1_A$.
+\item Let $R>0$ and suppose that
+\begin{equation}\label{redeq}
+ \int\tr V\varrho\dd x-T\le R\,L^{\rm cl}_{1,d}\int\tr V^p\dd x,\qquad\varrho(x)=\sum_i\ip{u_i(x)}\cdot u_i(x),
+\end{equation}
+for all $m,n$, all orthonormal $u_1,\dots,u_n\in C_c^\infty(\R^d;\C^m)$ and all bounded measurable $V$ with compact support whose values are nonnegative $m\times m$ matrices. Then \eqref{LTop} holds with the constant $R$ for this $A$ and all $\mathcal H$ and $V$. If \eqref{redeq} is supposed for $m=1$ only, then \eqref{LTop} holds with $R$ for $\mathcal H=\C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof} (i) Let $P_k$ be the projections onto the spans of the first $k$ vectors of an orthonormal basis of $\mathcal H$. For $u\in C_c^\infty(\R^d;\mathcal H)$ we have $(\nabla-iA)P_ku=P_k(\nabla-iA)u$, so $P_ku\to u$ in $H^1_A$ by dominated convergence. By the definition of $H^1_A$ there are $\psi_i^{(k)}\in C_c^\infty$ with values in finite-dimensional spaces and $\psi^{(k)}_i\to\varphi_i$ in $H^1_A$. Their Gram matrices $G_k$ in $L^2$ converge to $1$, and $\sum_j(G_k^{-1/2})_{ji}\psi_j^{(k)}$ is the family we want.
+
+(ii) By the variational principle the left side of \eqref{LTop} is the supremum of $\sum_i\bigl(\int\ip{\varphi_i}{V\varphi_i}-\norm{(\nabla-iA)\varphi_i}^2\bigr)$ over all finite orthonormal families in the form domain $H^1_A$. The form is continuous on $H^1_A$. By (i) it suffices to take $\varphi_i=u_i\in C_c^\infty(\R^d;\mathcal H')$ with a finite-dimensional $\mathcal H'\subset\mathcal H$, and we identify $\mathcal H'$ with $\C^m$. Let $P'$ be the projection onto $\mathcal H'$ and $V'=P'VP'$. Then $\ip{u_i}{Vu_i}=\ip{u_i}{V'u_i}$. If $f_1,\dots,f_m$ is an orthonormal basis of eigenvectors of $V'(x)$, then Jensen's inequality for the spectral measures of $V(x)$ gives
+\[
+ \tr V'(x)^p=\sum_j\ip{f_j}{V(x)f_j}^p\le\sum_j\ip{f_j}{V(x)^pf_j}\le\tr V(x)^p .
+\]
+Let $V_k(x)=V'(x)$ if $\abs x\le k$ and $\norm{V'(x)}\le k$, and $V_k(x)=0$ otherwise. We apply \eqref{redeq} to $V_k$ and let $k\to\infty$. Since $\varrho\ge0$, monotone convergence gives $\int\tr V'\varrho-T\le R\,L^{\rm cl}_{1,d}\int\tr V^p$. For $\mathcal H=\C$ only $m=1$ occurs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}(a) from Theorem \ref{exch}]
+By Lemma \ref{red}(ii) it suffices to prove \eqref{redeq} with $R=R_X^{(d)}$ for a family $u_1,\dots,u_n\in C_c^\infty(\R^d;\mathcal H)$ with $\mathcal H=\C^m$ and a bounded $V\ge0$ with compact support. Note $\tr\varrho^2=\tr Q^2$. For $d=2$ Plancherel's theorem gives $D=2\pi\int\tr Q^2$. So $T\ge\frac{2\pi}{R_X^{(2)}}\int\tr\varrho^2$, and maximizing over $\varrho(x)\ge0$ gives $\int\tr V\varrho-T\le\frac{R_X^{(2)}}{8\pi}\int\tr V^2$, where $L^{\rm cl}_{1,2}=\frac1{8\pi}$.
+
+Let $d\ge3$, let $P\subset\R^d$ be a plane and $y\in P$. For almost every $y$ we have $A(y+\cdot)\in L^2_{\rm loc}(P^\perp)$. On $L^2(P^\perp;\mathcal H)$ consider $V_y=V(y+\cdot)$, the magnetic Laplacian $\Delta_y=(\nabla-iA(y+\cdot))^2$ in the directions of $P^\perp$, and the operator $\Gamma_y=\sum_i\ip{v_i}{\cdot}v_i$ with $v_i=u_i(y+\cdot)$. For $b>0$
+\[
+ \Tr(V_y+\Delta_y)\Gamma_y\le\frac b2\Tr\Gamma_y^2+\frac1{2b}\Tr(V_y+\Delta_y)_+^2\le\frac b2\Tr\Gamma_y^2+\frac{L^{\rm cl}_{2,d-2}}{2b}\int_{P^\perp}\tr V_y^{1+d/2} .
+\]
+The first step uses $\Tr K\Gamma\le\Tr K_+\Gamma\le\norm{K_+}_{\HS}\norm{\Gamma}_{\HS}$ for $\Gamma\ge0$ with range in the form domain of $K$. The second step is \cite[Theorem 3.2]{LW} in dimension $d-2$ for the moment $\gamma=2$ of $-\Delta_y-V_y$. Its hypotheses are $\gamma\ge\frac32$, a real magnetic potential in $L^2_{\rm loc}$ and $\int\tr V_y^{\gamma+(d-2)/2}<\infty$. Now $\Tr\Gamma_y^2=\norm{\int_{P^\perp}Q(y+z)\dd z}^2_{\HS}$, and Plancherel's theorem on $P$ and the average over all planes $P$ give
+\[
+ \mathbb E_P\int_P\Tr\Gamma_y^2\dd y=\frac1{(2\pi)^2}\mathbb E_P\int_P\norm{F(\xi)}_{\HS}^2\dd\xi=\frac D{2\pi}\le\frac{R_X}{\pi d}\,T .
+\]
+The kinetic energy in the directions of $P^\perp$ has the average $\frac{d-2}dT$. With $b=4\pi/R_X$ we obtain
+\[
+ \int\tr V\varrho\le\frac{d-2}dT+\frac2dT+\frac{R_X}{8\pi}L^{\rm cl}_{2,d-2}\int\tr V^{1+d/2},\qquad L^{\rm cl}_{2,d-2}=8\pi L^{\rm cl}_{1,d}. \qedhere
+\]
+\end{proof}
+
+\section{The field test}
+From now on $d\in\{2,3\}$. For $a\in\R^d$ let $(V_av)(x)=e^{-ia\cdot x}U(x)^*v$. Then $V_a:\C^n\to L^2(\R^d;\mathcal H)$ is an isometry and $V_a^*V_b=F(b-a)$. Put $P_a=V_aV_a^*$ and $R_a=1-2P_a$. Let $h_i=T_{2i+1}$ be the odd Chebyshev polynomials. For a matrix $G$ with singular value decomposition $\sum r_j\ip{\cdot}{v_j}w_j$ write $h[G]=\sum h(r_j)\ip{\cdot}{v_j}w_j$. A two-plane computation gives $h_i[V_a^*V_b]=V_a^*(R_bR_a)^iV_b$ and $\abs{h_i(r)}\le\min(1,(2i+1)r)$ on $[0,1]$.
+
+\begin{lemma}\label{test} Let $g\in\R^{m+1}$ and $h=\sum_ig_ih_i$. With $r_j(k)$ the singular values of $F(k)$,
+\begin{gather}
+ \tfrac1dT\ \ge\ \int\sum_j r_jh(r_j)\dd\mu-\sum_{i,j}g_ig_j\,c_{ij},\notag\\ \label{eqtest}
+ c_{ij}=\frac1{\abs{\sph}^2}\iint\frac{d\,\cos\angle(k,l)}{\abs k^{d-1}\abs l^{d-1}}\Re\tr h_i[F(k)]^*h_j[F(l)]F(k-l)\dd k\dd l,
+\end{gather}
+and the matrix $(c_{ij})$ is positive semidefinite.\end{lemma}
+\begin{proof} For $e\in\sph$ let $M_e(x)=\frac1{2i}\int_\R \operatorname{sgn}(t)e^{ite\cdot x}h[F(te)]\dd t$. This matrix is Hermitian since $F(-k)=F(k)^*$ and $h$ is odd. On the real Hilbert space $L^2(\sph\times\R^d;\C^n\otimes\mathcal H)$, with probability measure on $\sph$, let $\Pi$ be the orthogonal projection onto functions that are linear in $e$. Put $\nabla_eU=(\partial_e+ie\cdot A)U$. This function is in the range of $\Pi$ and has squared norm $T/d$, because the rows of $U$ are the conjugates of the $u_i$. Hence
+\[
+ 0\le\norm{\nabla_eU+\Pi(M_eU)}^2=\tfrac1dT+2\Re\ip{\nabla_eU}{M_eU}+\norm{\Pi(M_eU)}^2 .
+\]
+The matrix $M_e(x)$ is Hermitian, so $\tr U^*M_eU$ is real and $A$ does not contribute to the middle term. Integration by parts and $\partial_eM_e=\frac12\int\abs te^{ite\cdot x}h[F(te)]\dd t$ give
+\[
+ 2\Re\ip{\nabla_eU}{M_eU}=-\int_{\sph}d\sigma(e)\int\tr(\partial_eM_e)Q\dd x=-\int\sum_jr_jh(r_j)\dd\mu .
+\] The kernel of $\Pi$ is $d\,e\cdot e'$, so $\norm{\Pi(M_eU)}^2=\iint d\,e\cdot e'\int\tr M_e^*M_{e'}Q\dd x$. Inserting the definition of $M$, the four sign quadrants of $(t,t')$ give the same contribution because $\operatorname{sgn}(t)\operatorname{sgn}(t')\,e\cdot e'$ is invariant under $(t,e)\to(-t,-e)$. With $dk=\abs{\sph}t^{d-1}dt\,d\sigma(e)$ this is $\sum g_ig_jc_{ij}$. It is a squared norm for every $g$, so $(c_{ij})\ge0$. All integrals converge absolutely because $F$ is a Schwartz function.
+\end{proof}
+The field $h$ is nonlinear and the projection $\Pi$ is applied to it. Uyar and Zhang use nonlinear fields without $\Pi$, and $\Pi$ only with $h(r)=r$. The projection pays only together with the nonlinearity. For $d=3$ and one orbital with radial density, the best constant reachable by one test is $1.117$ for the unprojected fields of degree $\le19$, $1.146$ for the projected linear field, $1.085$ for projected cubic fields and $1.069$ for projected fields of degree $7$. These are floating-point values of the minimax over mixtures of such densities, used only as motivation.
+
+If $\Theta\ge gg^{\top}$ then $\sum g_ig_jc_{ij}\le\sum\Theta_{ij}c_{ij}$. We use the cost $\sum\Theta_{ij}c_{ij}$ from now on.
+
+\section{Forms of positive type}\label{sec:forms}
+Fix $I\ge1$. For $k\ne0$, $0\le i<I$ and $s\in\{+,-\}$ let $D_a^+=P_a$, $D_a^-=1-P_a$ and
+\[
+ Y_i^s(k)=D_0^sP_k(R_0R_k)^iP_0 .
+\]
+These are finite rank operators with $\norm{Y_i^+(k)}_{\HS}^2+\norm{Y^-_i(k)}_{\HS}^2=\norm{h_i[F(k)]}_{\HS}^2$. Put
+\begin{equation}\label{W}
+ W_{ij}^s(k,l)=\Re\Tr Y_i^s(k)^*Y_j^s(l).
+\end{equation}
+Then $W^+_{ij}+W^-_{ij}=\Re\tr h_i[F(k)]^*h_j[F(l)]F(k-l)$, the integrand of \eqref{eqtest}. For a real matrix kernel $K=(K_{ij}(\phi,t))$ with $K_{ij}(\phi,t)=K_{ji}(\phi,-t)$ define
+\[
+ \mathcal Q^s[K]=\frac1{\abs{\sph}^2}\iint\sum_{ij}K_{ij}\bigl(\angle(k,l),\log\tfrac{\abs k}{\abs l}\bigr)W^s_{ij}(k,l)\frac{dk\dd l}{\abs k^{d-1}\abs l^{d-1}}.
+\]
+With $k=e^x\omega$ and $y_i(x,\omega)=e^xY_i^s(e^x\omega)$ this is the convolution form $\iint\sum K_{ij}(\angle(\omega,\omega'),x-x')\Re\Tr y_i(x,\omega)^*y_j(x',\omega')$ with probability measure on each sphere. The functions $y_i$ belong to $L^1\cap L^2$. Let $y_{i,lm}(x)$ be their coefficients in an orthonormal basis of spherical harmonics of degree $l$, and let $Z_l(\phi)$ be the zonal functions, $Z_l=(2l+1)P_l(\cos\phi)$ for $d=3$, and $Z_0=1$, $Z_l=2\cos l\phi$ for $d=2$. For a sequence $c=(c_l)_{l\ge0}$ in $[0,1]$ let $\ip uv_c=\sum_{l,m}c_l\int\Re\Tr u_{lm}^*v_{lm}\dd x$ and
+\[
+ \Delta^s_{ij}=\ip{y_i}{y_j}_1=\int W^s_{ij}(k,k)\dd\mu(k).
+\]
+By the addition theorem $\mathcal Q^s[K]$ with $K=\sum_lc_lZ_l(\phi)\,\mathsf k(t)$ is the form with coefficients $c_l$ and convolution kernel $\mathsf k$.
+
+Fix exponents $0<\alpha_1<\dots<\alpha_n$ and a real $n\times n$ matrix $\Lambda$. Put
+\[
+ f_{a,i}(x)=\sqrt{2\alpha_a}\int_{x'<x}e^{-\alpha_a(x-x')}y_i(x')\dd x',\qquad u_{0,i}=y_i,\qquad u_{a,i}=\sum_b\Lambda_{ab}f_{b,i}.
+\]
+A symmetric matrix $X\ge0$ indexed by $\{0,\dots,n\}\times\{0,\dots,I-1\}$ defines the nonnegative number
+\begin{align}\label{kX}
+ \Phi^s_c[X]&=\sum X_{(a,i),(b,j)}\ip{u_{a,i}}{u_{b,j}}_c\notag\\
+ &=\sum_{ij}X_{(0,i),(0,j)}\ip{y_i}{y_j}_c+\mathcal Q^s\Bigl[\sum_lc_lZ_l(\phi)\,k_X(t)\Bigr].
+\end{align}
+Here, with $Y=(1\oplus\Lambda)^{\top}X(1\oplus\Lambda)$ and for $t>0$,
+\[
+ k_X(t)_{ij}=\sum_{b=1}^ne^{-\alpha_bt}\Bigl(\sqrt{2\alpha_b}\,Y_{(0,i),(b,j)}+\sum_{a=1}^n\frac{2\sqrt{\alpha_a\alpha_b}}{\alpha_a+\alpha_b}Y_{(a,i),(b,j)}\Bigr),\qquad k_X(-t)_{ij}=k_X(t)_{ji}.
+\]
+This follows from $\int_{x>\max(x',x'')}e^{-\alpha_a(x-x')-\alpha_b(x-x'')}\dd x=(\alpha_a+\alpha_b)^{-1}e^{-\alpha_b(x'-x'')}$ for $x'\ge x''$. A constant matrix $X_0\ge0$ of size $I$ as kernel $\mathsf k$ gives $\sum_{l,m}c_l\sum_{ij}(X_0)_{ij}\Re\Tr(\int y_{i,lm})^*\int y_{j,lm}\ge0$, which we also denote by $\Phi_c^{s,0}[X_0]$.
+
+Let $L\ge0$, $e\in\{0,1\}$ and let $\ell_e$ be the least integer $>L$ with $\ell_e\equiv e$ mod $2$. We use the following finite set $\mathcal C$ of sequences. It contains $c^{(l)}=\delta_l$ for $l\le L$. For $d=3$ it contains the two sequences $c^{{\rm t},e}_l=\frac{2\ell_e+1}{2l+1}$ for $l>L$, $l\equiv e$, and zero for other $l$. For $d=2$ it contains the $2N$ sequences $c^{{\rm t},e,h}_l=\omega_h\varrho_h^{\,l-\ell_e}$ for $l>L$, $l\equiv e$, and zero for other $l$, with fixed $\varrho_h\in(0,1)$ and $\omega_h>0$, $\sum_{h\le N}\omega_h\le1$. Finally it contains, for $e=0,1$, the sequence $c^{{\rm r},e}$ equal to $1$ minus the sum of the tail sequences of parity $e$ for $l>L$, $l\equiv e$, and zero for other $l$. The sum of all these sequences is the constant sequence $1$. Let $w=\sum_lc_lZ_l$ be the zonal kernel of a tail sequence $c$.
+\begin{lemma}\label{forms}
+\begin{enumerate}\itemsep0pt
+\item The tail kernels are, for $d=3$ and $d=2$ respectively,
+\begin{gather*}
+ w_e(\phi)=\frac{2\ell_e+1}2\sum_{\pm}(\pm1)^e\Bigl[(2\mp2\cos\phi)^{-1/2}-\sum_{l\le L}P_l(\pm\cos\phi)\Bigr],\\
+ w_{e,h}(\phi)=2\omega_h\frac{\cos\ell_e\phi-\varrho_h^2\cos(\ell_e-2)\phi}{1-2\varrho_h^2\cos2\phi+\varrho_h^4}.
+\end{gather*}
+\item For the sequence $c^{{\rm r},e}$ the form $\mathcal Q^s$ with convolution kernel $\mathsf k$ equals $\mathcal L_e^s[\mathsf k]-\sum_{l\le L,\,l\equiv e}\mathcal Q^s[Z_l\,\mathsf k]-\sum_w\mathcal Q^s[w\,\mathsf k]$ with the sum over the tail kernels of parity $e$, where $\mathcal L_e^s=\frac12(\mathcal L^s_{(+)}+(-1)^e\mathcal L^s_{(-)})$ and
+\[
+ \mathcal L^s_{(\pm)}[\mathsf k]=\int_{\sph}\!d\sigma(\omega)\int_0^\infty\!\!\int_0^\infty\sum_{ij}\mathsf k_{ij}\bigl(\log\tfrac{s'}{t'}\bigr)W^s_{ij}(s'\omega,\pm t'\omega)\dd s'\dd t'.
+\]
+\item If the matrices $X^{c}\ge0$, $X^c_0\ge0$ are given for all $c\in\mathcal C$ and $X^c_{(0,\cdot),(0,\cdot)}\le\beta$ for all $c$, then $\ip{\beta}{\Delta^s}+\sum_c\mathcal Q^s\bigl[\sum_lc_lZ_l\,(k_{X^c}+X_0^c)\bigr]\ge0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof} For (i) with $d=3$ use $\sum_lP_l(\cos\phi)=(2-2\cos\phi)^{-1/2}$. The singular kernel is integrable on the sphere and is the limit of $\sum_lr^lP_l=(1-2r\cos\phi+r^2)^{-1/2}\le C(2-2\cos\phi)^{-1/2}$ as $r\uparrow1$, and dominated convergence applies since $y_i$ is bounded and continuous in $\omega$. For $d=2$ sum a geometric series. The forms $\mathcal L_{(\pm)}$ have coefficients $(\pm1)^l$, which gives (ii). In (iii) the left side is $\sum_c(\Phi_c[X^c]+\Phi^0_c[X^c_0]+\ip{\beta-X^c_{00}}{(\ip{y_i}{y_j}_c)_{ij}})$, and all terms are nonnegative.
+\end{proof}
+The matrix $\Delta^s$ is a sum over singular values: with $r=r_j(k)$, $W^+_{ij}(k,k)=\sum r^2h_i(r)h_j(r)$ and $W^-_{ij}(k,k)=\sum(1-r^2)h_i(r)h_j(r)$.
+
+\section{Triangles}\label{sec:tri}
+Three sites $\mathsf A,\mathsf B,\mathsf C\in\R^d$ form a triangle with sides $\abs{\mathsf{AB}}=z\ge\abs{\mathsf{BC}}=qz\ge\abs{\mathsf{AC}}=pz$. Its shape lies in $\Sigma=\{0<p\le q\le1,\ p+q\ge1\}$. For a function $f$ of the triangle write $\langle f\rangle_{p,q}=\int_0^\infty z\dd z\,\overline{f}$, where the bar is the average over the orthogonal group. Traces of words in the $P$'s are invariant under translations of the sites.
+\begin{lemma} Let $f(k,l)=f(l,k)$ be continuous with the decay above. For a vertex $v$ let $f_v$ be the value of $f$ when $0$ is the vertex $v$ and $k,l$ are the two other sites, and let $s_a,s_b$ be the two sides at $v$ divided by $z$. Let $\gamma$ be the angle at $\mathsf C$. Then
+\[
+ \frac1{\abs{\sph}^2}\iint\frac{f(k,l)\dd k\dd l}{\abs k^{d-1}\abs l^{d-1}}=\int_\Sigma\sum_{v}\langle f_v\rangle_{p,q}\,m_v\dd p\dd q ,\qquad m_v=\begin{cases}pq\,(s_as_b)^{-2}&d=3,\\ \frac2\pi\,(s_as_b\sin\gamma)^{-1}&d=2.\end{cases}
+\]
+Moreover, with collinear triangles $q=1-p$,
+\[
+ \int_{\sph}\!d\sigma\iint_{s,t>0} f(s\omega,\pm t\omega)\dd s\dd t=2\int_0^{1/2}\langle f_\pm\rangle\dd p,\qquad f_+=f_{\mathsf A}+f_{\mathsf B},\quad f_-=f_{\mathsf C} .
+\]
+If $f$ depends only on the singular values of $V_a^*V_b$ for a side $\mathsf{ab}$ of length $sz$, $f=\sum_j\eta(r_j)$, then $\langle f\rangle=s^{-2}\int\sum_j\eta(r_j)\dd\mu$.
+\end{lemma}
+\begin{proof} In terms of the side lengths $a,b,c$ of the triangle $0,k,l$ the measure $dk\dd l$ is $8\pi^2abc\dd a\dd b\dd c$ for $d=3$ and $4\pi abc\,(2S)^{-1}\dd a\dd b\dd c$ for $d=2$, where $S$ is the area, times the invariant probability measure on orientations. Sort the sides as $z\ge qz\ge pz$. The six orderings give each vertex twice, $abc\dd a\dd b\dd c=pqz^5\dd z\dd p\dd q$ and $2S=pqz^2\sin\gamma$. For collinear sites put $z=\max(s,t)$ in the first case and $z=s+t$ in the second. The last claim is the substitution $z\to z/s$.
+\end{proof}
+At $\mathsf A$ the longer side is $\mathsf{AB}$ and the shorter one $\mathsf{AC}$. At $\mathsf B$ they are $\mathsf{AB},\mathsf{BC}$, and at $\mathsf C$ they are $\mathsf{BC},\mathsf{AC}$. By the symmetry of $K$ we always let the first index of $W_{ij}$ refer to the longer side, so $t=\log(\text{longer}/\text{shorter})\ge0$ and $e^{-t}$ equals $p$, $q$, $p/q$ at $\mathsf A,\mathsf B,\mathsf C$.
+
+We use the coordinates $r=p/q\in(0,1]$ and $c=\cos\angle\mathsf C\in[-1,r/2]$ on $\Sigma$. Then
+\begin{equation}\label{coord}
+ q^{-2}=1+r^2-2rc,\quad p=rq,\quad \cos\angle\mathsf A=q(r-c),\quad \cos\angle\mathsf B=q(1-rc),\quad \dd p\dd q=rq^4\dd r\dd c.
+\end{equation}
+For $d=3$ the measures $m_v\dd p\dd q$ at $\mathsf A,\mathsf B,\mathsf C$ become $q^4\dd r\dd c$, $r^2q^4\dd r\dd c$, $q^2\dd r\dd c$. For $d=2$ they are $\frac2\pi q^3\dd r\dd\gamma$, $\frac2\pi rq^3\dd r\dd\gamma$, $\frac2\pi q^2\dd r\dd\gamma$ with $c=\cos\gamma$. The line $c=-1$ consists of the collinear triangles and $c=r/2$ is $q=1$. Put $c=-1+\upsilon^2$ for $c\le0$ and $c=r\tau/2$ for $c\ge0$, with $\upsilon,\tau\in[0,1]$. On the closed squares in $(r,\upsilon)$ and $(r,\tau)$ the cosines, $p,q$ and the densities of the measures are real analytic, for $d=2$ because $\abs{\dd\gamma}=2(2-\upsilon^2)^{-1/2}\dd\upsilon$ and $\frac r2(1-c^2)^{-1/2}\dd\tau$. For $d=3$ the factors $(2\mp2\cos\phi)^{-1/2}$ of $w_e$ are singular only at $\upsilon=0$ (all three vertices) and at $r=0$ (vertex $\mathsf B$). Their products with the weights $q^4\cdot2\upsilon$, $r^2q^4\cdot2\upsilon$, $q^2\cdot2\upsilon$ or $q^4\frac r2$, $r^2q^4\frac r2$, $q^2\frac r2$ are again analytic, since $1-\cos\angle\mathsf A=q^2\sin^2\angle\mathsf C/(1+\cos\angle\mathsf A)$ and $1-\cos\angle\mathsf B=p^2\sin^2\angle\mathsf C/(1+\cos\angle\mathsf B)$.
+
+\section{Words and Gram matrices}\label{sec:words}
+A word $w$ in the letters $\mathsf{A,B,C}$ stands for the product $R_w$ of the reflections. Let $\mathcal G$ be a partition of the letters, either $\{\mathsf A\},\{\mathsf B\},\{\mathsf C\}$ or $\{\mathsf{A,C}\},\{\mathsf B\}$. Let $w|_S$ keep only the letters in $S$ and define the connected trace
+\[
+ N(w)=\tfrac14\Re\Tr\Bigl[(R_w-1)-\sum_{S\in\mathcal G}(R_{w|_S}-1)\Bigr].
+\]
+If a polynomial $\Pi=\sum c_wR_w$ vanishes when all projections outside one class $S\in\mathcal G$ are set to zero, for each $S$, and when all are zero, then $\Re\Tr\Pi=4\sum c_wN(w)$. $N$ is invariant under cyclic rotation, reversal and cancellation of equal neighbours. For $w=(ab)^l$ with $a,b$ in different classes, $N(w)=\sum_jq_l(r_j)$ with $q_l(r)=\frac12(T_{2l}(r)-(-1)^l)$, and $\abs{q_l(r)}\le l^2r^2$.
+\begin{lemma}\label{crude} Let $D_{ab}=\norm{V_a^*V_b}_{\HS}^2$ and let $\alpha,\beta,\gamma$ be the numbers of letters $\mathsf{A,B,C}$ in $w$. If $\mathcal G=\{\mathsf{A,C}\},\{\mathsf B\}$, then $\abs{N(w)}\le\beta(\alpha+\gamma)(\alpha D_{\mathsf{AB}}+\gamma D_{\mathsf{BC}})$. For the partition into single letters the same holds with $\min(\alpha,\gamma)^2D_{\mathsf{AC}}$ added, and also with the roles of the letters permuted.\end{lemma}
+\begin{proof} (Following \cite[Section 3]{Zhang}.) Replace the letters $\mathsf B$ by $1$ one after the other. Rotate the letter to the front and let $U$ be the product of the others. The change in $N$ is $-\frac12\Re\Tr P_{\mathsf B}(U-\eps)$, where $\eps=\pm1$ is the value of $U$ on $\operatorname{ran}P_{\mathsf B}$ when $P_{\mathsf A}=P_{\mathsf C}=0$. As $U$ is unitary, this has absolute value $\frac14\norm{(U-\eps)V_{\mathsf B}}_{\HS}^2$. Deleting the letters of $U$ from the right costs $2\sqrt{D_{\mathsf{AB}}}$ or $2\sqrt{D_{\mathsf{BC}}}$ for each $\mathsf A$ or $\mathsf C$, so the square is at most $4(\alpha+\gamma)(\alpha D_{\mathsf{AB}}+\gamma D_{\mathsf{BC}})$. The word that remains has $N=0$ in the first case, and is a power of $\mathsf{AC}$ in the second.
+\end{proof}
+For $a,b\in\{\mathsf{A,B,C}\}$, signs $s,t$ and polynomials $U_1,\dots,U_d$ in the reflections such that each $D_a^sU_iD_b^t$ vanishes under all specializations above, the matrix
+\[
+ \mathrm{Gr}^{ab,st}_{ij}=\Re\Tr D_a^sU_iD_b^tU_j^*
+\]
+is positive semidefinite and its entries are linear combinations of the $N(w)$. We use all $21$ choices of unordered pairs $a,b$ and signs, with bases $U_i$ built from all reduced words of length at most $\Lw$ and the alternating words in two letters of length at most $2I-1$ (\texttt{cert/algebra.py}). Likewise $W_{ij}^s$ at each vertex is a combination of the $N(w)$, for either partition, because every term contains all three projections.
+
+\section{The certificate}\label{sec:cert}
+\subsection{Structure}
+Choose $g$, $\Theta\ge gg^{\top}$ and, for each sign $s$, matrices as in Lemma \ref{forms}(iii). Write $\mathsf k_l,\mathsf k_w,\mathsf k_{{\rm r},e}$ for the kernels $k_{X^c}+X^c_0$ of the sequences in $\mathcal C$. By Section \ref{sec:tri} the sum of $\sum\Theta_{ij}c_{ij}$ and of the forms $\mathcal Q^s$ in that lemma equals
+\begin{equation}\label{total}
+ \int_{\Sigma}\sum_{v,s,i,j}f^{s,v}_{ij}\langle W^{s}_{ij}(v)\rangle\dd p\dd q+\int_0^{1/2}\sum_{v,s,i,j}f^{s,v,\rm line}_{ij}\langle W^s_{ij}(v)\rangle\dd p
+\end{equation}
+with explicit functions $f$. With $\phi_v$ the angle at $v$ and $t_v$ the log ratio of its sides, $f^{s,v,\rm line}=\mathsf k_{{\rm r},0}+\mathsf k_{{\rm r},1}$ at $\mathsf A,\mathsf B$ and $\mathsf k_{{\rm r},0}-\mathsf k_{{\rm r},1}$ at $\mathsf C$, and on $\Sigma$
+\[
+ f^{s,v}=m_v\Bigl[d\cos\phi_v\,\Theta+\sum_{l\le L}Z_l(\phi_v)\bigl(\mathsf k_l-\mathsf k_{{\rm r},l\bmod2}\bigr)(t_v)+\sum_ww(\phi_v)\bigl(\mathsf k_w-\mathsf k_{{\rm r},e(w)}\bigr)(t_v)\Bigr],
+\]
+where $w$ runs over the tail kernels and $e(w)$ is the parity of $w$. Suppose that at each shape we have matrices $\mathcal L^{ab,st}\ge0$ such that the integrand of \eqref{total} plus $\sum\ip{\mathcal L^{ab,st}}{\langle\mathrm{Gr}^{ab,st}\rangle}$ contains no word with three different letters. Add the terms $\ip\beta{\Delta^s}$ of the lemma and the gain $-\sum_ig_i(M_i+M_{i+1})$, where $M_l=\int\sum_jq_l(r_j)\dd\mu$ (note $rh_i(r)=q_i(r)+q_{i+1}(r)$ and $M_0=0$). The total is $-\sum_lH_lM_l$ with explicit numbers $H_l$. Since all added terms are nonnegative, Lemma \ref{test} gives $\frac1dT\ge\sum_lH_lM_l$, and it remains to check $\sum_lH_lq_l(r)\ge\kappa r^2$ on $[0,1]$.
+
+\subsection{Cells}
+The two squares in $(r,\upsilon)$ and $(r,\tau)$ and the interval $p\in[0,\frac12]$ of collinear shapes are divided into rectangular cells. On a cell every matrix $\mathcal L$ is a polynomial $\sum_\nu B_\nu\mathcal L_\nu$ in the tensor Bernstein basis $B_\nu\ge0$ with matrices $\mathcal L_\nu\ge0$. So $\mathcal L\ge0$ on the cell. Every $f$, multiplied by the Jacobian, is replaced by a polynomial $\tilde f=\sum_\nu\tilde f_\nu B_\nu$. The word identity is then a finite set of linear equations for each control index $\nu$. The equations hold up to a small residual $\eps_\nu(w)$, which costs at most $\sum\abs{\eps_\nu(w)}\int B_\nu\abs{\langle N(w)\rangle}$ by Lemma \ref{crude}. The replacement costs at most $\sum\int\abs{f-\tilde f}\,\abs{\langle W^s_{ij}(v)\rangle}$, where by $\abs{h_i(r)}\le\min(1,(2i+1)r)$ and H\"older's inequality for traces
+\begin{equation}\label{Wbound}
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|ccc}
+ &v=\mathsf A&v=\mathsf B&v=\mathsf C\\\hline
+ \abs{W^+_{ij}}&(2i+1)D_{\mathsf{AB}}&\min\{(2i+1)D_{\mathsf{AB}},(2j+1)D_{\mathsf{BC}}\}&(2i+1)D_{\mathsf{BC}}\\
+ \abs{W^+_{ij}+W^-_{ij}}&(2i+1)\bar D&(2i+1)(2j+1)\bar D&(2i+1)\bar D
+\end{array}\qquad \bar D=\tfrac12(D_{\mathsf{AB}}+D_{\mathsf{BC}}).
+\end{equation}
+Both kinds of cost are multiples of $D$ since $\langle D_{\mathsf{AB}}\rangle=D$ and $\langle D_{\mathsf{BC}}\rangle=q^{-2}D$, with $q\ge\frac12$. In the cells with $r\le\frac3{100}$ or $p\le\frac3{100}$ we use the partition $\{\mathsf{A,C}\},\{\mathsf B\}$, so that $D_{\mathsf{AC}}$, whose weight is $p^{-2}$, does not occur there.
+
+\subsection{Data and verification}
+The programs and certificates are archived at \url{https://doi.org/10.5281/zenodo.25827832}; the file \texttt{README.md} there lists the commands, their running times and the expected output.
+There is one certificate for $d=3$ and one for $d=2$. Their parameters are in Table \ref{par}. The integer exponents make $e^{-\alpha t}$ a power of $p$, $q$ or $r$. All matrices are stored as binary floating-point numbers, which are exact dyadic rationals.
+\begin{table}[h]\centering\small
+\begin{tabular}{r|cccccccccc}\toprule
+$d$&$m$&$I$&$L$&exponents $\alpha$&$\varrho_h$&cells&control indices&$\min\sum H_lq_l/r^2$&total cost\\\midrule
+3&\mm&\II&\LL&\EXPS&--&\ncells&\nnodes&\kapzero&$\losstot$\\
+2&\mmtwo&\IItwo&\LLtwo&\EXPStwo&\RHOtwo&\ncellstwo&\nnodestwo&\kapzerotwo&$\losstottwo$\\\bottomrule
+\end{tabular}
+\caption{The two certificates. The difference of the last two columns is $\kappa_d$.}\label{par}
+\end{table}
+The program \texttt{cert/verify\_x3.py} does the following.
+\begin{enumerate}\itemsep0pt
+\item It checks that the cells tile the two squares and the interval.
+\item It checks that every matrix is positive semidefinite by a Cholesky factorization of $X-c\,\tr(X)1$, where $c$ exceeds the known backward error bound, and it chooses $\beta$ with $\beta\ge X^c_{(0,\cdot),(0,\cdot)}$ for all $c$.
+\item It derives all word identities in exact rational arithmetic from the definitions of $Y_i^s$ and of the bases.
+\item It bounds $\sup\abs{f-\tilde f}$ on every cell with bivariate Taylor models of degree $7$ on sub-boxes. All rounding errors are included in the radii. Square roots at the centres come from correctly rounded decimal arithmetic.
+\item It encloses the integrals of $B_\nu$, $B_\nu q^{-2}$ and $B_\nu p^{-2}$.
+\item It bounds $\min_{[0,1]}\sum_lH_lq_l(r)/r^2$ in exact arithmetic with Bernstein coefficients in $r^2$.
+\end{enumerate}
+The results in the last two columns of Table \ref{par} give Theorem \ref{exch}.
+
+\subsection{Controls}
+A second program, \texttt{cert/second/second\_verifier.py}, repeats the whole verification without using the code of the first. It tests its word identities on idempotent matrices over the field with $2^{31}-1$ elements. It proves positivity by bounding the residual of a computed Cholesky factorization. It bounds $\abs{f-\tilde f}$ by Chebyshev interpolation and bounds of $f$ on complex ellipses, integrates the $B_\nu$ in closed form, and takes the minimum of $\sum_lH_lq_l(r)/r^2$ on a grid with a bound for the second derivative. It obtains the same minima as in Table \ref{par} and the constants $R^{(3)}_X\le\RXsec$ and $R^{(2)}_X\le\RXtwosec$, which are slightly smaller because its error bounds are sharper. We state the results with the constants of the first program. The first program gives the same constants for both certificates on macOS (arm64) and on Linux (x86-64).
+
+Two more programs test the chain of identities in floating point without word reductions, Taylor models or the solver. \texttt{cert/check\_states3.py} takes an explicit orthonormal family, forms the three projections as matrices, integrates over shapes and scales, and evaluates $\sum_i g_i(M_i+M_{i+1})-\sum\Theta_{ij}c_{ij}$ minus all forms and Gram terms. By the certificate this must equal $\min\cdot D$ up to the fit error. For one Gaussian orbital and for the orbitals of the two lowest oscillator shells the values are \ctrlA\ and \ctrlB\ if $d=3$, and \ctrlAtwo\ and \ctrlBtwo\ if $d=2$. \texttt{cert/random\_projection\_check.py} evaluates the integrand of \eqref{total} plus the Gram terms on 480 random triples of projections in $\C^7$, for three seeds. It confirms that the integrand depends only on the singular values of the three pairs, with relative deviation at most $\ctrlC$, and that the integrated coefficients give $\sum_lH_lq_l(r)/r^2=\ctrlD$ and $\ctrlDtwo$. \texttt{cert/negative\_tests3.py} alters each certificate in at least \nneg\ ways. For every altered version both verifiers stop with an error or certify only a larger constant.
+
+\section{From the exchange bound to the ratio for $d\ge3$}\label{final}
+In this section $\mathcal H=\C$, $d\ge3$, and $A$ is a smooth real vector field. We write $D_j=\partial_j-iA_j$. For orthonormal $u_1,\dots,u_n\in C_c^\infty(\R^d)$ let $\rho=\sum\abs{u_i}^2$, $\mathcal J=\int\rho^{1+2/d}$ and
+\begin{gather*}
+ T_j=\sum_i\int\abs{D_ju_i}^2,\qquad \mathcal W_j=\int\abs{\partial_j\sqrt\rho}^2\le T_j,\qquad u=\frac1T\sum_j\mathcal W_j,\\
+ \mathcal R=\Bigl(\frac{K^{\rm cl}_d\mathcal J}T\Bigr)^{d/2},\qquad K^{\rm cl}_d=\frac{4\pi d}{d+2}\,\Gamma\bigl(1+\tfrac d2\bigr)^{2/d}.
+\end{gather*}
+For $s\ge0$ and $\lambda>0$ we have $\sup_{V\ge0}(Vs-\lambda L^{\rm cl}_{1,d}V^{1+d/2})=\lambda^{-2/d}K^{\rm cl}_ds^{1+2/d}$. For $s=\rho$ the maximizer $V$ is bounded with compact support. So Lemma \ref{red}(ii) with $m=1$ and the variational principle give $R^{\rm mag}_{1,d}=\sup\mathcal R$, and $R_{1,d}$ is the supremum for $A=0$. Smooth $A$ suffice, because for fixed $u_i$ the numbers $T_j$ depend continuously on $A\in L^2_{\rm loc}$. We prove two bounds for $\mathcal R$, one decreasing and one increasing in $u$. The method is that of the preprints \cite{Uyar,Zhang,Abd}: a matrix Nash inequality on lines and slicing \cite[Lemmas 3.1 and 4.1]{Abd}, a population of low momenta added to the projection \cite[Appendix J]{Uyar}, and a tilt by a power of the density \cite[Appendix E.2]{Uyar}, \cite[Section 8]{Zhang}. We give complete proofs and do not use the results of these preprints. Lemma \ref{cubic} is new. It has $c_2=d_0+3.2154$ in place of $d_0+3.4219$ in \cite[(J1)]{Uyar}. The smaller constants in \cite[Section 9.1]{Zhang} and \cite[Lemma 4.2(b)]{Abd} are computer-assisted.
+
+A \emph{family} on $\R^m$ is a finite tuple $w=(w_i)$ of compactly supported complex Lipschitz functions. We write $r=\sum\abs{w_i}^2$ and $\Gamma=\sum\ip{w_i}\cdot w_i$ on $L^2(\R^m)$. Potentials $V$ are real, bounded and measurable. Let $\xi_j=(3/4)^{j-1}$, and let $L^{\rm cl}_{\gamma,m}=(4\pi)^{-m/2}\Gamma(\gamma+1)/\Gamma(\gamma+\frac m2+1)$.
+
+\subsection{One dimension and the lift}
+The file \texttt{cert/nash\_own.json} contains 48 pairs $0<t_j\le\Nspan$, $w_j>0$ with
+\begin{equation}\label{minorant}
+ \xi^2+\frac{2\sin\Nspan\xi}\xi-\sum_jw_j\cos t_j\xi\ \ge\ \kappa_N=\Nkap\qquad(\xi\in\R).
+\end{equation}
+Put $r_N=\bigl(\frac65(\frac{3\pi}2)^{2/3}/\kappa_N\bigr)^{3/2}\le\Nr$.
+\begin{lemma}\label{oned} For a family on $\R$ and $b>0$,
+\begin{gather*}
+ \sum_i\int\abs{w_i'}^2+\frac b2\Tr\Gamma^2\ \ge\ \frac{\kappa_N}2b^{2/3}\int r^{5/3}+\frac19\int\abs{(\sqrt r)'}^2,\\
+ \int Vr-\sum_i\int\abs{w_i'}^2-\frac b2\Tr\Gamma^2+\frac19\int\abs{(\sqrt r)'}^2\ \le\ \frac{r_N}{2b}L^{\rm cl}_{2,1}\int V_+^{5/2}.
+\end{gather*}
+\end{lemma}
+\begin{proof} Let $B(y)\ge0$ be a compactly supported Lipschitz matrix function on $\R$. We multiply \eqref{minorant} by $\frac1{2\pi}\tr\abs{\hat B(\xi)}^2$ and integrate. The second term gives $\iint_{\abs{y-y'}<\Nspan}\tr B(y)B(y')\le\tr(\int B)^2$, and the terms with $w_j$ give $\int\tr B(y)B(y+t_j)\dd y\ge0$. So $\int\tr B'^2+\tr(\int B)^2\ge\kappa_N\int\tr B^2$, and by dilation
+\[
+ \int\tr B'^2+b\,\tr\Bigl(\int B\Bigr)^2\ge\kappa_Nb^{2/3}\int\tr B^2 .
+\]
+Regard $w(x)$ as a column. For $\delta>0$ change the variable by $dy=(r+\delta)^{1/3}dx$ and let $B=(r+\delta)^{-1/3}ww^*$. Then $\int B\dd y=\int ww^*\dd x$, $\int\tr B^2\dd y=\int r^2(r+\delta)^{-1/3}\dd x$, and with $\theta=r/(r+\delta)$ and $(\Re w^*w')^2=r\,((\sqrt r)')^2$
+\begin{align*}
+ \int\tr(\partial_yB)^2\dd y&\le\int\Bigl(2\theta\abs{w'}^2+\bigl(2\theta-\tfrac83\theta^2+\tfrac49\theta^3\bigr)\abs{(\sqrt r)'}^2\Bigr)\dd x\\
+ &\le\int\Bigl(2\abs{w'}^2-\bigl(2-4\theta(1-\tfrac\theta3)^2\bigr)\abs{(\sqrt r)'}^2\Bigr)\dd x\le\int\bigl(2\abs{w'}^2-\tfrac29\abs{(\sqrt r)'}^2\bigr)\dd x .
+\end{align*}
+The second step uses $\abs{w'}\ge\abs{(\sqrt r)'}$ and the third that $\theta(1-\frac\theta3)^2$ increases on $[0,1]$. Now let $\delta\to0$. The second inequality of the lemma follows by maximizing $Vr-\frac12\kappa_Nb^{2/3}r^{5/3}$ over $r\ge0$.
+\end{proof}
+\begin{lemma}\label{lift} Let $\mathcal K$ be a Hilbert space, let $U(x):\mathcal K\to\C^n$ be Lipschitz in Hilbert--Schmidt norm with compact support in $x\in\R$, and let $S(x)$ be bounded positive operators on $\mathcal K$ with bounded inverses, measurable in $x$ and with uniform bounds. With $D=\int USU^*\dd x$ and $R=U^*U$,
+\[
+ \int\tr U'S^{-1}U'^*\dd x+\tfrac13\tr D^3\ \ge\ 2\int\Tr\bigl(S^{1/4}RS^{1/4}\bigr)^2\dd x .
+\]\end{lemma}
+\begin{proof} Let $G(x)=D-2\int_{-\infty}^xUSU^*$. Then $G'=-2USU^*$ and $G(\mp\infty)=\pm D$. We expand $0\le\int\norm{U'S^{-1/2}-GUS^{1/2}}_{\HS}^2\dd x$. The mixed term is $-\int\tr(UU^*)'G=-2\int\tr UU^*USU^*=-2\int\Tr SR^2$. The last term is $\int\tr G^2USU^*=-\frac16\int\tr(G^3)'=\frac13\tr D^3$. Finally $\Tr SR^2-\Tr S^{1/2}RS^{1/2}R=\frac12\norm{[S^{1/2},R]}^2_{\HS}\ge0$.
+\end{proof}
+
+\subsection{Weighted slicing}
+Let $b>0$ be a smooth function on $\R^m$ such that $b$ and $1/b$ are bounded, and let $A$ be a smooth real vector field on $\R^m$. For a family $w$ on $\R^m$ put
+\[
+ \mathcal T_b[w]=\sum_{j=1}^m\sum_i\int b^{-\xi_j}\bigl|D_j(b^{\frac{\xi_j}2-1}w_i)\bigr|^2,\qquad \mathcal W_b[w]=\int b^{-\xi_m}\Bigl|\partial_m\sqrt{b^{\xi_m-2}r}\Bigr|^2 .
+\]
+\begin{lemma}\label{slice} For all $m\ge1$, respectively all $m\ge2$,
+\begin{align}
+ \int Vr-\mathcal T_b[w]-2\Tr\Gamma^2+\tfrac19\mathcal W_b[w]&\le\tfrac{r_N}8L^{\rm cl}_{2,m}\int b^mV_+^{2+m/2},\tag{$\mathrm Q_m$}\\
+ \int Vr-\mathcal T_b[w]-\tfrac13\Tr\Gamma^3+\tfrac19\mathcal W_b[w]&\le\tfrac{2r_N}3L^{\rm cl}_{3/2,m}\int b^mV_+^{(m+3)/2}.\tag{$\mathrm C_m$}
+\end{align}\end{lemma}
+\begin{proof} A gauge transformation multiplies all $w_i$ by the same function $e^{i\theta(x)}$ and adds $\nabla\theta$ to $A$. It changes neither side. For $m=1$ it removes $A$, and ($\mathrm Q_1$) follows from Lemma \ref{oned} with the constant $4$ in place of $b$, applied to $b^{-1/2}w$ in the variable $y$ with $dy=b\,dx$.
+
+($\mathrm Q_{m-1}$) implies ($\mathrm C_m$). Write $x=(x_1,\bar x)$. By a gauge transformation we may assume $A_1=0$. We apply Lemma \ref{lift} in $x_1$ with $\mathcal K=L^2(\R^{m-1})$, where $S(x_1)$ is multiplication by $b(x_1,\cdot)$ and $U(x_1)$ has the rows $b^{-1/2}\bar w_i(x_1,\cdot)$. Then $D=(\int\bar w_iw_j)_{ij}$, so $\tr D^3=\Tr\Gamma^3$, and $S^{1/4}RS^{1/4}$ is the operator $\Gamma$ of the family $\psi=b^{-1/4}w(x_1,\cdot)$ on $\R^{m-1}$. The first term of $\mathcal T_b[w]$ is the kinetic term of Lemma \ref{lift}. So the left side of ($\mathrm C_m$) is at most the integral over $x_1$ of
+\[
+ \int\tilde V\sum_i\abs{\psi_i}^2-\mathcal T_{\tilde b}[\psi]-2\Tr\Gamma[\psi]^2+\tfrac19\mathcal W_{\tilde b}[\psi],\qquad \tilde b=b^{3/4},\quad\tilde V=b^{1/2}V .
+\]
+Indeed $\tilde b^{\xi_{j-1}}=b^{\xi_j}$ and $\tilde b^{-1}b^{-1/4}=b^{-1}$, so the other terms agree. By ($\mathrm Q_{m-1}$) this is at most $\frac{r_N}8L^{\rm cl}_{2,m-1}\int\tilde b^{m-1}\tilde V_+^{2+(m-1)/2}\dd\bar x$, the powers of $b$ add up to $b^m$, and $\frac18L^{\rm cl}_{2,m-1}=\frac23L^{\rm cl}_{3/2,m}$.
+
+($\mathrm C_m$) implies ($\mathrm Q_m$). All terms are invariant under unitary changes of the index $i$. So we may assume $w_i=\sqrt{s_i}\,\varphi_i$ with orthonormal $\varphi_i$ and $s_i>0$. For $t>0$ apply ($\mathrm C_m$) to the family $w^t=((4s_i-t)_+^{1/4}\varphi_i)_i$ and the potential $V-t$, and integrate with $\dd t/(2\pi\sqrt t)$. Since
+\[
+ \int_0^{4s}\bigl(1,\ t,\ \tfrac13(4s-t)\bigr)(4s-t)^{1/2}\frac{\dd t}{2\pi\sqrt t}=(s,\,s^2,\,s^2),
+\]
+the potential and kinetic terms of $w^t$ integrate to those of $w$, and the others to $-2\sum s_i^2=-2\Tr\Gamma^2$. As a functional of $r$, $\mathcal W_b$ is convex and homogeneous of degree one, because $\abs{\partial\sqrt g}^2=\abs{\partial g}^2/4g$. So its integral is at least $\mathcal W_b[w]$. On the right side a beta integral gives the constant of ($\mathrm Q_m$).
+\end{proof}
+
+\subsection{The bound for large $u$}
+\begin{proposition}\label{large} If $\frac1dT\ge D/(2R_X)$ for all families as in Theorem \ref{exch}, then
+\begin{equation}\label{first}
+ \mathcal R\le r_NR_X\Bigl(1-\frac u{9(d-2)}\Bigr)^{(d-2)/2}.
+\end{equation}\end{proposition}
+\begin{proof} We repeat the proof of Theorem \ref{main}(a) with ($\mathrm Q_{d-2}$) for $b\equiv1$ in place of the inequality of Laptev and Weidl. After multiplication of $w$ by a constant and a rotation, ($\mathrm Q_{d-2}$) says that for $\beta>0$ and every unit vector $e\in P^\perp$
+\[
+ \int_{P^\perp}Vr-\sum_i\int_{P^\perp}\abs{(\nabla-iA)w_i}^2-\frac\beta2\Tr\Gamma^2+\frac19\int_{P^\perp}\abs{\partial_e\sqrt r}^2\le\frac{r_N}{2\beta}L^{\rm cl}_{2,d-2}\int_{P^\perp}V_+^{1+d/2}.
+\]
+Take $w_i=u_i(y+\cdot)$, average over $e$, integrate over $y\in P$ and average over $P$. The gradient term becomes $\frac1{9(d-2)}\frac{d-2}duT$, and $\frac\beta2\mathbb E_P\int_P\Tr\Gamma_y^2\le\frac{\beta R_X}{2\pi d}T$. With $\beta=4\pi\lambda/R_X$ and $L^{\rm cl}_{2,d-2}=8\pi L^{\rm cl}_{1,d}$,
+\[
+ \int V\rho-\frac{r_NR_X}\lambda L^{\rm cl}_{1,d}\int V_+^{1+d/2}\le\frac Td\Bigl(d-2+2\lambda-\frac u9\Bigr).
+\]
+For $\lambda=1-\frac u{9(d-2)}$ the right side is $\lambda T$. Taking the supremum over $V$ we get $(r_NR_X/\lambda)^{-2/d}K^{\rm cl}_d\mathcal J\le\lambda T$, which is \eqref{first}.
+\end{proof}
+
+\subsection{A trace inequality}
+\begin{lemma}\label{cubic} Let $P$ be an orthogonal projection of finite rank, let $\Omega$ be a trace class operator with $0\le\Omega\le d_0$, let $a>0$ be a bounded multiplication operator and $w=a^2$. Then
+\[
+ \Tr\bigl(a(P+\Omega)a\bigr)^3\le\Tr w^3P+3\Tr w^3\Omega+c_2\Tr w^2\Omega w\Omega,\qquad c_2=d_0+24-12\sqrt3 .
+\]\end{lemma}
+\begin{proof} Put $X=aPa$, $X'=a(1-P)a$ and $Y=a\Omega a$. These are nonnegative, $X+X'=w$ and $Y\le d_0w$. The right side is $\Tr w^2X+3\Tr w^2Y+c_2\Tr wY^2$. We insert $w=X+X'$ and use $\Tr Y^3\le d_0\Tr YwY$. With $\beta^2=24-12\sqrt3$, the difference of the two sides is at least
+\[
+ 2\Tr X'X^2+\Tr XX'^2+3\Tr(XX'+X'X)Y+3\Tr X'^2Y+(\beta^2-3)\Tr XY^2+\beta^2\Tr X'Y^2 .
+\]
+For $\theta=2\sqrt3-3$ we have $\theta^2=\beta^2-3$, $\sqrt2\beta=6-2\sqrt3$ and $\sqrt2\beta+\theta=3$. So this equals
+\[
+ \Tr X'(\sqrt2X+\beta Y)^2+\Tr X(X'+\theta Y)^2+3\Tr X'^2Y\ge0. \qedhere
+\]
+\end{proof}
+
+\subsection{The bound for small $u$}
+Let $a>0$ be a smooth function on $\R^d$ such that $a$ and $1/a$ are bounded. For every family $w$ on $\R^d$
+\begin{multline}\label{tilted}
+ \sum_{j=1}^d\sum_i\int\Bigl|D_jw_i+\frac{\xi_j}2(\partial_j\log a)w_i\Bigr|^2-\frac19\int a^{-\xi_d}\Bigl|\partial_d\sqrt{a^{\xi_d}r}\Bigr|^2+\frac13\Tr(a\Gamma a)^3\\
+ \ge\int a^{3/2}Vr-\frac{2r_N}3L^{\rm cl}_{3/2,d}\int a^{3(d-1)/4}V_+^{(d+3)/2}.
+\end{multline}
+To see this remove $A_1$ by a gauge transformation and apply Lemma \ref{lift} in $x_1$ where $S$ is multiplication by $a$ and $U$ has the rows $a^{1/2}\bar w_i$. Then $\tr D^3=\Tr(a\Gamma a)^3$, and $S^{1/4}RS^{1/4}$ is the operator $\Gamma$ of the family $a^{3/4}w(x_1,\cdot)$ on $\R^{d-1}$. For this family use ($\mathrm Q_{d-1}$) with $b=a^{3/4}$.
+
+By approximation \eqref{tilted} holds when $\Gamma=\Gamma_0+\int\ip{w_\tau}\cdot w_\tau\dd m(\tau)$, where $\Gamma_0$ belongs to a family, $m$ is a measure on a parameter space $\R^N$ and the $w_\tau$ have support in one compact set, depend continuously on $\tau$ in the Lipschitz norm and satisfy $\int(\norm{w_\tau}_\infty+\norm{\nabla w_\tau}_\infty)^2\dd m<\infty$. Along Riemann sums $\Gamma$ converges in trace norm, $r$ uniformly and the first term of \eqref{tilted}, while the second integral in \eqref{tilted} is lower semicontinuous in $r$.
+
+Let $u_1,\dots,u_n$ be as above and $P=\sum\ip{u_i}\cdot u_i$. We first assume $A=0$. Choose $d_0,B,v>0$ and $\delta>0$ and put
+\[
+ \rho_\delta=\rho+\delta,\quad h=\frac\rho{\rho_\delta},\quad \sigma=t_0\Bigl(\frac{\rho_\delta}{\omega_d}\Bigr)^{1/d},\quad \omega_d=\frac{(4\pi)^{-d/2}}{\Gamma(1+\frac d2)},\quad f_t^2=d_0\,h\,\nu\Bigl(\frac t\sigma\Bigr),\quad \nu(s)=\frac{e^{-(\log s)^2/2v}}{\sqrt{2\pi v}} .
+\]
+Let $\Pi_t$ be the spectral projection of $-\Delta$ for $[0,t^2]$. Its kernel is $\omega_dt^d$ on the diagonal. We add to $P$ the population
+\[
+ \Omega=\int_0^\infty f_t\Pi_tf_t\frac{\dd t}t=\int_0^\infty\frac{\dd t}t\int_{\abs k\le t}\frac{\dd k}{(2\pi)^d}\ip{f_te^{ik\cdot x}}\cdot f_te^{ik\cdot x} .
+\]
+The functions $f_t$ are Lipschitz with compact support, because $\sqrt\rho$ is and $\rho_\delta\ge\delta$. Since $\int\nu\frac{ds}s=1$ we have $0\le\Omega\le d_0$. Under $\nu(s)\frac{ds}s$ the variable $\log s$ is normal with variance $v$, so $\int s^k\nu\frac{\dd s}s=e^{k^2v/2}$. The density of $\Omega$ is $d_0h\,\omega_d\sigma^de^{d^2v/2}=B\rho$ if we fix $t_0$ by $d_0t_0^de^{d^2v/2}=B$.
+
+Now insert $\Gamma=P+\Omega$ and $a=c_a\rho_\delta^{1/(3d)}$ into \eqref{tilted}. Put $\eta_j=\xi_j/(3d)$, so that $\frac{\xi_j}2\partial_j\log a=\frac{\eta_j}2\partial_j\log\rho_\delta$. We use $\partial_j\log\rho_\delta\,\partial_j\rho=4h\abs{\partial_j\sqrt\rho}^2$ and $\rho(\partial_j\log\rho_\delta)^2=4h^2\abs{\partial_j\sqrt\rho}^2$.
+\begin{itemize}\itemsep0pt
+\item The functions $u_i$ contribute $T_j+\int((1+\eta_jh)^2-1)\abs{\partial_j\sqrt\rho}^2$ to the first term.
+\item The momenta $k$ contribute, summed over $j$,
+\[
+ \iint\frac d{d+2}\,\omega_dt^{d+2}f_t^2\,\frac{\dd t}t\dd x=K^{\rm cl}_dD_0\int\rho\rho_\delta^{2/d},\qquad D_0=d_0e^{(d+2)v}(B/d_0)^{(d+2)/d}.
+\]
+\item The real factors $f_t$ contribute $\int\omega_dt^d\abs{\partial_jf_t+\frac{\eta_j}2(\partial_j\log\rho_\delta)f_t}^2\frac{\dd t}t\dd x$. The terms with $\eta_j$ give $B\int((1+\eta_jh)^2-1)\abs{\partial_j\sqrt\rho}^2$. For the other one $\partial_j\log f_t=\frac12\partial_j\log\rho\,\bigl(1-h+\frac h{dv}\log\frac t\sigma\bigr)$. With the weight $t^df_t^2\frac{\dd t}t$ the variable $\log\frac t\sigma$ is normal with mean $dv$ and variance $v$. So this term is $B\int(1+\frac{h^2}{d^2v})\abs{\partial_j\sqrt\rho}^2$.
+\item The second term of \eqref{tilted} is $-\frac19(1+B)\int(1+\eta_dh)^2\abs{\partial_d\sqrt\rho}^2$.
+\end{itemize}
+Since $0\le h\le1$, the first two terms of \eqref{tilted} are at most $\sum_j(T_j+C_j\mathcal W_j)+K^{\rm cl}_dD_0\int\rho\rho_\delta^{2/d}$, where
+\[
+ C_j=(1+B)\Bigl[\epsilon_j\bigl(1+\tfrac{\xi_j}{3d}\bigr)^2-1\Bigr]+B\Bigl(1+\frac1{d^2v}\Bigr),\qquad \epsilon_j=1\ (j<d),\quad\epsilon_d=\tfrac89 .
+\]
+
+For the third term we use Lemma \ref{cubic} with $w=a^2$. Here $\Tr w^3P=\int a^6\rho$ and $\Tr w^3\Omega=B\int a^6\rho$. We claim that
+\begin{equation}\label{overlap}
+ \Tr w^2\Omega w\Omega\le\vartheta d_0B\int a^6\rho,\qquad\vartheta=e^{v/9}\operatorname{erfc}\bigl(\tfrac{d\sqrt v}2\bigr).
+\end{equation}
+For $t,t'>0$ the product of the kernels of $\Pi_t$ and $\Pi_{t'}$ is a function of $x-y$ whose Fourier transform lies between $0$ and $\omega_d\min(t,t')^d$. Hence for every $\lambda>0$
+\[
+ \Tr a^4f_t\Pi_tf_t\,a^2f_{t'}\Pi_{t'}f_{t'}\le\omega_d\min(t,t')^d\int f_t^2f_{t'}^2\,\tfrac12\bigl(\lambda a^4+\lambda^{-1}a^8\bigr).
+\]
+There is a constant $c$ with $a^2=c\,\sigma^{2/3}$. We choose $\lambda=c\,(tt')^{1/3}e^{-dv/3}$. With $t=\sigma e^X$, $t'=\sigma e^{X'}$ and integration over $t,t'$, the bound becomes
+\[
+ \int a^6\,d_0^2h^2\omega_d\sigma^d\dd x\cdot\mathbb E\,e^{d\min(X,X')}\,\tfrac12\Bigl(e^{\frac{X+X'}3-\frac{dv}3}+e^{\frac{dv}3-\frac{X+X'}3}\Bigr),
+\]
+where $X,X'$ are independent normal variables with variance $v$. Write $\min(X,X')=\bar X-Z$ with $\bar X=\frac{X+X'}2$ and $Z=\frac{\abs{X-X'}}2$. These are independent, and the expectation is $e^{d^2v/4+v/9}\cdot e^{d^2v/4}\operatorname{erfc}(\frac{d\sqrt v}2)=e^{d^2v/2}\vartheta$. As $d_0h\omega_d\sigma^de^{d^2v/2}=B\rho$ and $h\le1$, this proves \eqref{overlap}. So the third term of \eqref{tilted} is at most $\frac13(1+3B+c_2\vartheta d_0B)\int a^6\rho$.
+
+For general $A$ we take $\Omega=0$. Then the computation holds with $B=D_0=0$, because $\Re\sum_i\bar u_iD_ju_i=\frac12\partial_j\rho$, and Lemma \ref{cubic} gives $\Tr(aPa)^3\le\int a^6\rho$.
+
+Take $V=c_V\rho_\delta^{3/(2d)}1_{\{\rho>0\}}$ in \eqref{tilted} and let $\delta\to0$. All integrals converge to multiples of $\mathcal J$, and
+\[
+ \sum_j(T_j+C_j\mathcal W_j)+K^{\rm cl}_dD_0\mathcal J\ge\Bigl[(1+B)c_a^{3/2}c_V-\tfrac{2r_N}3L^{\rm cl}_{3/2,d}\,c_a^{\frac{3(d-1)}4}c_V^{\frac{d+3}2}-\tfrac13(1+3B+c_2\vartheta d_0B)c_a^6\Bigr]\mathcal J .
+\]
+Maximizing first over $c_V>0$ and then over $c_a^6$ we find that the maximum of the bracket is $YK^{\rm cl}_d$ with
+\begin{equation}\label{Y}
+ Y=q_0\frac{(1+B)^{(d+3)/d}}{(1+3B+c_2\vartheta d_0B)^{1/d}},\qquad q_0^{-d/2}=\frac{r_N\sqrt\pi}{2\sqrt3}\,\frac{(d+3)^{(d+3)/2}}{(d+2)^{(d+2)/2}}\,\frac{\Gamma(\frac{d+4}2)}{\Gamma(\frac{d+5}2)} .
+\end{equation}
+\begin{proposition}\label{small} Let $A=0$ and $B>0$, or let $A$ be arbitrary and $B=D_0=0$. Suppose $Y>D_0$. Then
+\[
+ \mathcal R\le G(u)=(Y-D_0)^{-d/2}\prod_{j=1}^d(1+C_ju)^{1/2}.
+\]
+If $\sum_jC_j/(1+C_ju_*)>0$, then $G$ is increasing on $[0,u_*]$.\end{proposition}
+\begin{proof} We have shown $\sum_j(T_j+C_j\mathcal W_j)\ge(Y-D_0)K^{\rm cl}_d\mathcal J$, and $T_j+C_j\mathcal W_j\ge0$ because $C_j>-1$. The inequality holds for all $A$ in the second case. So we may apply dilations $x_j\to\lambda_jx_j$ with $\prod\lambda_j=1$ to $u_i$ and $A$. This multiplies $T_j$ and $\mathcal W_j$ by $\lambda_j^{2}$ or $\lambda_j^{-2}$ and leaves $\mathcal J$ unchanged. Optimizing over the $\lambda_j$ and permuting the coordinates we get for every permutation $\pi$
+\[
+ \prod_j(T_{\pi(j)}+C_j\mathcal W_{\pi(j)})\ge\bigl((Y-D_0)K^{\rm cl}_d\mathcal J/d\bigr)^d .
+\]
+Take the geometric mean over $\pi$. For fixed $j$ the factors give $\prod_k(T_k+C_j\mathcal W_k)^{1/d}\le\frac1d\sum_k(T_k+C_j\mathcal W_k)=\frac Td(1+C_ju)$. This proves the bound. The last claim holds since $\sum_jC_j/(1+C_ju)$ is decreasing in $u$.
+\end{proof}
+
+\subsection{Numbers}
+\begin{proof}[Proof of Theorem \ref{main}(b) and (c)]
+For $u\ge u_*$ use Proposition \ref{large} and for $u\le u_*$ Proposition \ref{small}. Then $\mathcal R$ is at most the larger of the two bounds at $u_*$. For $d=3$ we take
+\[
+ d_0=\dzero,\quad B=\Bthree,\quad d^2v=\vthree,\quad u_*=\ustar .
+\]
+For (c) we use $B=0$ with $u_*=\ustarmag$ if $d=3$ and $u_*=\ustarmagfour$ if $d=4$.
+The program \texttt{cert/verify\_partb.py} verifies \eqref{minorant} and evaluates both bounds and the condition in Proposition \ref{small} in interval arithmetic for all these cases. Its parameters are in \texttt{cert/partb\_params.json}.
+\end{proof}
+The program rejects the data when one weight $w_j$ is raised by $0.1\%$, and it misses the bounds of the theorem when $c_2$ is replaced by $d_0+24$.
+
+The following two smaller values are conditional on statements of the preprints. We do not prove these statements here, and Theorem \ref{main} does not use them. If the computer-assisted trace inequality \cite[Lemma 4.2(b)]{Abd}, which for $\alpha=1$ has $c_2=d_0+3+\frac1{2000}$ at $d_0\in\{\frac25,\frac12,\frac35,\frac34,\frac9{10},1\}$, is used in place of Lemma \ref{cubic}, then Proposition \ref{small} gives $R_{1,3}\le\Rcub$ and slightly smaller values than in Table \ref{tab} for $d\ge4$ (\texttt{cert/verify\_highd.py}). If in addition the compression gap, the tilt and the population are treated as in \cite[Sections 7--9]{Zhang} and \cite[Section 6]{Abd}, with the estimates stated there, then $R_{1,3}\le\Rpre$ (\texttt{cert/verify\_branch2.py}). With the constant $R_X=1.13510772$ of \cite[Theorem 1.3]{Abd} in place of ours the two programs reproduce the bounds of that preprint for $3\le d\le20$.
+
+\section*{AI declaration}
+The author chose the problem, set the target statements and the standards of verification, and directed the work, which made substantial use of AI systems for developing the proofs and code, independent review, literature search and drafting. The certificates are checked by two independent programs in rigorous arithmetic and can be replayed from the accompanying code. The author takes full responsibility for the content of this paper.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{Abd} H. Abdulsater, preprint and code, version of 22 December 2026, github.com/hamzaab66/pc2802-lieb-thirring, commit 140ccf8, file \texttt{paper/article.tex}.
+\bibitem{AL} M. Aizenman, E. H. Lieb, On semi-classical bounds for eigenvalues of Schr\"odinger operators, Phys. Lett. A 66 (1978), 427--429.
+\bibitem{CR} T. Carvalho Corso, T. Ried, On a variational problem related to the Cwikel--Lieb--Rozenblum and Lieb--Thirring inequalities, Comm. Math. Phys. 406 (2025), Paper No. 50.
+\bibitem{Fr} R. L. Frank, The Lieb--Thirring inequalities: recent results and open problems, Proc. Sympos. Pure Math. 104 (2021), 45--86, arXiv:2007.09326.
+\bibitem{FHJN} R. L. Frank, D. Hundertmark, M. Jex, P. T. Nam, The Lieb--Thirring inequality revisited, J. Eur. Math. Soc. 23 (2021), 2583--2600, arXiv:1808.09017.
+\bibitem{FI} R. L. Frank, P. Ivanisvili, The sharp Lieb--Thirring inequality in two dimensions at small exponents, arXiv:2612.36743 (22 December 2026).
+\bibitem{LW} A. Laptev, T. Weidl, Sharp Lieb--Thirring inequalities in high dimensions, Acta Math. 184 (2000), 87--111.
+\bibitem{OAI} OpenAI, Sharp one-dimensional Lieb--Thirring inequalities for matrix potentials, preprint, 5 October 2026, github.com/openai/math, commit adc7f12.
+\bibitem{Pet} J. W. Peteranderl, Sharp Lieb--Thirring inequalities via compensated dimensional lifting, arXiv:2612.37724 (22 December 2026).
+\bibitem{RS} L. Read, M. R. Schulz, The sharp one-dimensional Lieb--Thirring inequality for the sum of eigenvalues, arXiv:2609.10478v2 (14 September 2026).
+\bibitem{Uyar} A. Uyar, An upper bound below 1.13 for the three-dimensional Lieb--Thirring ratio, preprint and code, 12 December 2026, doi:10.5281/zenodo.25121253.
+\bibitem{Zhang} J. Zhang, Upper bounds for the three-dimensional Lieb--Thirring ratio from Fourier projections, preprint and code, 13 December 2026, github.com/powerofjinbo/lieb-thirring-3d, commit ff2780c.
+\end{thebibliography}
+\end{document}
