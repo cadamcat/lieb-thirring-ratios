@@ -1,8 +1,8 @@
-# Bounds for the Lieb–Thirring ratios \(R_{1,d}\), \(d \ge 2\), from projected nonlinear Fourier fields
+# Bounds for the Lieb–Thirring ratios $R_{1,d}$, $d \ge 2$, from projected nonlinear Fourier fields
 
 ## Abstract
 
-The paper proves upper bounds for the sharp Lieb–Thirring ratios. For operator-valued potentials and arbitrary magnetic fields, it proves \(R_{1,2} \le 1.11436\) and \(R_{1,d} \le 1.11224\) for every \(d \ge 3\). For scalar potentials it proves \(R_{1,3} \le 1.10571\), gives bounds for \(4 \le d \le 20\), and proves magnetic-field bounds of 1.10860 in dimension 3 and 1.11148 in dimension 4. Two independently implemented programs verify the certificates used for the operator-valued bounds.
+The paper proves upper bounds for the sharp Lieb–Thirring ratios. For operator-valued potentials and arbitrary magnetic fields, it proves $R_{1,2} \le 1.11436$ and $R_{1,d} \le 1.11224$ for every $d \ge 3$. For scalar potentials it proves $R_{1,3} \le 1.10571$, gives bounds for $4 \le d \le 20$, and proves magnetic-field bounds of 1.10860 in dimension 3 and 1.11148 in dimension 4. Two independently implemented programs verify the certificates used for the operator-valued bounds.
 
 Developed with AI assistance; every certificate is checked in interval or exact rational arithmetic and can be replayed from this archive.
 
@@ -78,6 +78,6 @@ python3 cert/verify_highd.py external/pc2802-lieb-thirring/data 1.11223476
 
 ## Citation and license
 
-Cite this release as specified in `CITATION.cff`. The archived release is at [doi:10.5281/zenodo.25827832](https://doi.org/10.5281/zenodo.25827832).
+Cite this release as specified in `CITATION.cff`. All versions are archived under [doi:10.5281/zenodo.25827831](https://doi.org/10.5281/zenodo.25827831), which resolves to the latest version; version 1.0.1 is [doi:10.5281/zenodo.25832440](https://doi.org/10.5281/zenodo.25832440).
 
 The code and included data are licensed under MIT; the paper in `paper/` is licensed under CC BY 4.0. See `LICENSE`.
