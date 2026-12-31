@@ -1,0 +1,62 @@
+# Verification output, release v1.0.0 (commit fdc782d)
+# Python 3.13.5, NumPy 2.4.6, SciPy 1.17.1, numerical libraries limited to 2 threads
+# Certificates: frozen_B5.packed.npz and frozen_P3.packed.npz from the release, placed in ../certificates/
+
+$ python3 tools/unpack.py
+frozen_B5.npz content hash 99df41563e6cb5ea4403d30b2b61cd9519f3e2f2faa64e5ef5d13b3f2b40c0b3
+frozen_P3.npz content hash 249963a850b2c8da398d3c2787b24308c61b6c476166ce44aeb7c951686006e5
+[exit status 0, 18 s]
+
+$ python3 cert/verify_x3.py cert/frozen_B5.npz 12
+kappa0 = 0.44961069, losses: kernel fit 6.468e-05, words 5.159e-07, pair rounding 1.121e-07
+smallest eigenvalue of a global Gram matrix 6.67e-11
+CERTIFIED (d=3): Tbar >= kappa*D with kappa = 0.44954538, R_X <= 1.11223476   (49s)
+[exit status 0, 50 s]
+
+$ python3 cert/verify_x3.py cert/frozen_P3.npz 12
+kappa0 = 0.44873945, losses: kernel fit 4.655e-05, words 1.037e-06, pair rounding 1.294e-07
+smallest eigenvalue of a global Gram matrix 3.62e-11
+CERTIFIED (d=2): Tbar >= kappa*D with kappa = 0.44869173, R_X <= 1.11435081   (73s)
+[exit status 0, 73 s]
+
+$ python3 cert/second/second_verifier.py cert/frozen_B5.npz cert/second/bases.json 4
+   10s patch 5 residual cost 5.154e-07
+   10s minimum 0.44961069 (grid correction 4.5e-13); costs: fit 6.403e-05, residuals 5.154e-07, rounding 9.560e-11
+SECOND VERIFIER (d=3): kappa >= 0.44954615, R_X <= 1.11223286
+[exit status 0, 10 s]
+
+$ python3 cert/second/second_verifier.py cert/frozen_P3.npz cert/second/bases.json 4
+   38s patch 5 residual cost 1.036e-06
+   38s minimum 0.44873945 (grid correction 4.5e-13); costs: fit 3.787e-05, residuals 1.036e-06, rounding 9.636e-11
+SECOND VERIFIER (d=2): kappa >= 0.44870054, R_X <= 1.11432895
+[exit status 0, 39 s]
+
+$ python3 cert/verify_partb.py 1.11223476
+d= 4  any magnetic field, scalar V: ratio <= 1.11148   u*=41/3125   (1.1114762, 1.1114753)
+CERTIFIED (given R_X): 3: 1.10571, 4: 1.10693, 5: 1.10781, 6: 1.10848, 7: 1.10900, 8: 1.10942, 9: 1.10975, 10: 1.11003, 11: 1.11025, 12: 1.11044, 13: 1.11060, 14: 1.11074, 15: 1.11086, 16: 1.11096, 17: 1.11105, 18: 1.11113, 19: 1.11120, 20: 1.11127  0s
+[exit status 0, 0 s]
+
+# The next four commands are failing controls: the first two must exit nonzero, the last two must report the altered entry rejected.
+
+$ python3 cert/verify_partb.py 1.11223476 badnash
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Nash minorant below kappa at a midpoint
+[exit status 1, 0 s]
+
+$ python3 cert/verify_partb.py 1.11223476 badparam
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: target not reached for d=3
+[exit status 1, 0 s]
+
+$ SECOND=1 python3 cert/negative_tests3.py cert/frozen_B5.npz 1.11223286 4 1:2
+entry            rejected: certified constant 1.11224                                   as expected
+all controls as expected
+[exit status 0, 9 s]
+
+$ SECOND=1 python3 cert/negative_tests3.py cert/frozen_P3.npz 1.11432895 4 1:2
+entry            rejected: certified constant 1.11433                                   as expected
+all controls as expected
+[exit status 0, 30 s]
+
+$ shasum -a 256 -c SHA256SUMS
+41 files OK, 0 not OK
