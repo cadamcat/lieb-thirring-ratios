@@ -4,9 +4,11 @@
 
 The paper proves upper bounds for the sharp Lieb–Thirring ratios. For operator-valued potentials and arbitrary magnetic fields, it proves \(R_{1,2} \le 1.11436\) and \(R_{1,d} \le 1.11224\) for every \(d \ge 3\). For scalar potentials it proves \(R_{1,3} \le 1.10571\), gives bounds for \(4 \le d \le 20\), and proves magnetic-field bounds of 1.10860 in dimension 3 and 1.11148 in dimension 4. Two independently implemented programs verify the certificates used for the operator-valued bounds.
 
+Developed with AI assistance; every certificate is checked in interval or exact rational arithmetic and can be replayed from this archive.
+
 ## Results
 
-The bounds in the paper are unconditional. The scalar-potential values 1.10556 in dimension 3 and the slightly smaller table values for dimensions 4 through 20 are conditional on Abdulsater's Lemma 4.2(b). The further value 1.10540 in dimension 3 is conditional on estimates stated in two preprints. Neither conditional result is used in the theorem proved in the paper.
+All bounds above are proved unconditionally. The paper also records conditional values, which its theorems do not use. The scalar-potential values 1.10556 in dimension 3 and the slightly smaller table values for dimensions 4 through 20 are conditional on Abdulsater's Lemma 4.2(b). The further value 1.10540 in dimension 3 is conditional on estimates stated in two preprints.
 
 The full paper is in `paper/article.pdf`; its source and numerical definitions are in `paper/article.tex` and `paper/numbers.tex`.
 
